@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vynta AI — La IA de tu medio de comunicación</title>
+<meta name="description" content="Vynta AI integra inteligencia artificial en tu portal de noticias en semanas. Briefings de audio personalizados para tus lectores y dashboard editorial en tiempo real para tu equipo. Sin que el medio desarrolle nada.">
+<meta property="og:title" content="Vynta AI — Le damos a los medios su propia IA en semanas">
+<meta property="og:description" content="Suite de IA para medios argentinos. Briefwriter con audio personalizado + Dashboard editorial en tiempo real. Sin contratar ingenieros, sin desarrollar nada.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vynta.ai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vynta AI — La IA de tu medio">
+<meta name="twitter:description" content="Suite de IA para medios argentinos. Briefings de audio personalizados y dashboard editorial en tiempo real. Sin desarrollo propio.">
+<link rel="canonical" href="https://vynta.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'DM Sans',ui-sans-serif,system-ui,sans-serif;background:#fff;color:#111;overflow-x:hidden}
+:root{
+  --ink:#111;--white:#fff;--cream:#f8f7f4;--border:#e0ddd8;--muted:#888;
+  --faint:#f0ede8;--red:#cc2200;--nav-h:60px
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ── TYPOGRAPHY HELPERS ── */
+.t-tag{font-size:11px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;padding:4px 12px;border:1px solid var(--border);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.tag.light{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.35)}
+h2.syne{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-weight:800;letter-spacing:-1px;line-height:1.06}
+em.italic-light{font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif;color:#aaa}
+em.italic-muted{font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.3)}
+
+/* ── LAYOUT HELPERS ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 5vw}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:14px 32px;letter-spacing:.2px;transition:all .2s ease;cursor:pointer;border:none;line-height:1}
+.btn svg{transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#2a2a2a;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--border)}
+.nav-in{max-width:1100px;margin:0 auto;padding:0 5vw;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-icon{flex-shrink:0}
+.logo-t{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.logo-t span{color:#bbb;font-weight:400}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;font-weight:500;color:#666;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:9px 22px;letter-spacing:.2px;transition:background .2s,transform .15s;white-space:nowrap;flex-shrink:0}
+.nav-cta:hover{background:#2a2a2a;transform:translateY(-1px)}
+
+/* Hamburger */
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:transform .25s,opacity .25s}
+.hamburger[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:12px 5vw 24px;z-index:199;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 0;font-size:16px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--faint)}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu .m-cta{margin-top:16px;display:block;background:var(--ink);color:#fff;text-align:center;padding:14px;font-weight:700;font-size:15px;border-bottom:none}
+
+/* ── HERO ── */
+#hero{padding:calc(var(--nav-h) + 64px) 0 80px;background:#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-sun{position:absolute;top:50%;right:-8%;transform:translateY(-50%);width:min(700px,90vw);height:min(700px,90vw);opacity:.03;pointer-events:none}
+.hero-in{max-width:1100px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:1fr 420px;gap:72px;align-items:start}
+.hero-h1{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(32px,3vw,48px);font-weight:800;letter-spacing:-1.5px;line-height:1.08;color:var(--ink);margin:0 0 22px}
+.hero-h1 em{font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif;color:#aaa}
+.hero-sub{font-size:18px;color:#555;line-height:1.75;font-weight:300;max-width:480px;margin-bottom:34px}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-proof{display:flex;gap:0;margin-top:40px;padding-top:36px;border-top:1px solid var(--border)}
+.hp-item{flex:1;padding-right:24px;border-right:1px solid var(--border)}
+.hp-item:last-child{border-right:none;padding-right:0;padding-left:24px}
+.hp-item:not(:first-child):not(:last-child){padding-left:24px}
+.hp-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1;display:block}
+.hp-l{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+
+/* Hero form */
+.hero-form{background:var(--cream);border:1px solid var(--border);padding:32px 28px}
+.hf-title{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.3px;margin-bottom:5px}
+.hf-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.5}
+
+/* ── FORMS ── */
+.ff{margin-bottom:13px}
+.ff label{display:block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#bbb;margin-bottom:5px}
+.ff input,.ff select,.ff textarea{width:100%;background:#fff;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);padding:11px 14px;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none;border-radius:0}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--ink)}
+.ff input::placeholder,.ff textarea::placeholder{color:#ccc}
+.ff textarea{resize:none;height:80px}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff-select-wrap{position:relative}
+.ff-select-wrap::after{content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--muted);pointer-events:none}
+.form-btn{width:100%;background:var(--ink);color:#fff;font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:800;padding:14px;border:none;cursor:pointer;letter-spacing:.3px;transition:background .2s,transform .15s;margin-top:4px}
+.form-btn:hover{background:#2a2a2a;transform:translateY(-1px)}
+.form-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.form-note{font-size:11px;color:#bbb;text-align:center;margin-top:10px;line-height:1.5}
+.form-ok{display:none;text-align:center;padding:24px 0}
+.form-ok.on{display:block}
+.form-ok-icon{width:48px;height:48px;margin:0 auto 16px}
+.form-ok h3{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:20px;font-weight:800;margin:0 0 8px}
+.form-ok p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ── PROBLEMA ── */
+#problema{background:var(--ink);padding:80px 0 0}
+.prob-header{padding-bottom:44px}
+.prob-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.08;margin:12px 0 0;max-width:660px}
+.prob-h em{color:rgba(255,255,255,.3);font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1);margin-top:44px}
+.st{padding:32px 28px 32px 0;border-right:1px solid rgba(255,255,255,.07)}
+.st:last-child{border-right:none}
+.st-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-2px;line-height:1;color:#fff;margin-bottom:10px}
+.st-n.red{color:#ff6b6b}
+.st-l{font-size:14px;color:rgba(255,255,255,.45);line-height:1.55}
+.st-src{font-size:10px;color:rgba(255,255,255,.18);margin-top:8px;letter-spacing:.5px}
+.prob-insight{background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08);padding:28px 0;margin-top:0}
+.prob-insight-in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.prob-insight p{font-size:16px;color:rgba(255,255,255,.6);line-height:1.7;max-width:680px}
+.prob-insight p strong{color:#fff;font-weight:600}
+.prob-insight-src{font-size:11px;color:rgba(255,255,255,.2);white-space:nowrap;letter-spacing:.5px;flex-shrink:0}
+
+/* ── SOLUCIÓN ── */
+#solucion{background:#fff;padding:96px 0}
+.sol-in{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.sol-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(30px,4vw,50px);font-weight:800;letter-spacing:-1px;line-height:1.07;color:var(--ink);margin:10px 0 22px}
+.sol-h em{color:#aaa;font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif}
+.sol-body{font-size:17px;color:#555;line-height:1.75;font-weight:300;margin-bottom:14px}
+.sol-body strong{color:var(--ink);font-weight:600}
+.sol-pillars{display:flex;flex-direction:column}
+.pil{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.pil:first-child{padding-top:0;border-top:2px solid var(--ink)}
+.pil:last-child{border-bottom:none;padding-bottom:0}
+.pil-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--border);letter-spacing:-1px;line-height:1;flex-shrink:0;width:36px;padding-top:3px}
+.pil-txt strong{font-size:15px;font-weight:700;color:var(--ink);display:block;margin-bottom:4px}
+.pil-txt span{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ── COMPARATIVA ── */
+#comparativa{background:var(--cream);padding:96px 0;border-top:1px solid var(--border)}
+.comp-hdr{margin-bottom:44px}
+.comp-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.07;margin:10px 0 16px}
+.comp-h em{color:#aaa;font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif}
+.comp-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.7}
+.comp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.comp-table{width:100%;border-collapse:collapse;min-width:580px}
+.comp-table thead tr th{padding:12px 18px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;vertical-align:bottom}
+.comp-table thead tr th:nth-child(1){color:var(--muted);width:42%}
+.comp-table thead tr th:nth-child(2){color:var(--muted);width:29%}
+.comp-table thead tr th:nth-child(3){background:var(--ink);color:#fff;width:29%}
+.comp-table tbody tr td{padding:14px 18px;font-size:14px;border-top:1px solid var(--border);vertical-align:middle;line-height:1.45}
+.comp-table tbody tr td:nth-child(1){color:var(--ink);font-weight:500}
+.comp-table tbody tr td:nth-child(2){color:#bbb}
+.comp-table tbody tr td:nth-child(3){background:var(--ink);color:#fff;font-weight:600}
+.comp-bad{color:#cc3333 !important;font-weight:600 !important}
+
+/* ── PRODUCTOS ── */
+#productos{background:#fff;padding:96px 0;border-top:1px solid var(--border)}
+.prod-hdr{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.prod-hdr-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.07;margin-top:10px}
+.prod-hdr-h em{color:#aaa;font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif}
+.prod-hdr-sub{font-size:16px;color:var(--muted);line-height:1.7;align-self:end}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pc{background:var(--cream);border:1px solid var(--border);padding:36px;display:flex;flex-direction:column;gap:18px;transition:box-shadow .3s,transform .3s}
+.pc:hover{box-shadow:0 14px 48px rgba(0,0,0,.07);transform:translateY(-3px)}
+.pc-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.pc-title{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.pc-desc{font-size:15px;color:#555;line-height:1.7}
+.pc-desc strong{color:var(--ink);font-weight:600}
+.pc-list{display:flex;flex-direction:column;gap:9px;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pc-li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#555;line-height:1.5}
+.pc-dot{width:5px;height:5px;background:var(--ink);border-radius:50%;flex-shrink:0;margin-top:6px}
+.pc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.pc-tag{font-size:11px;padding:4px 10px;border:1px solid var(--border);color:#aaa;letter-spacing:.3px}
+
+/* ── CÓMO FUNCIONA ── */
+#como{background:var(--cream);padding:96px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.como-hdr{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.como-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.07;margin-top:10px}
+.como-sub{font-size:16px;color:var(--muted);line-height:1.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.step{padding:28px 24px 28px 0;border-right:1px solid var(--border)}
+.step:last-child{border-right:none}
+.step-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:11px;font-weight:800;color:var(--border);letter-spacing:.5px;margin-bottom:16px}
+.step-title{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-.2px}
+.step-desc{font-size:14px;color:var(--muted);line-height:1.65}
+.step-tag{display:inline-block;margin-top:12px;font-size:11px;padding:3px 9px;border:1px solid var(--border);color:#aaa;letter-spacing:.3px}
+
+/* ── VENTAJAS ── */
+#ventajas{background:#fff;padding:96px 0}
+.vent-hdr{margin-bottom:48px}
+.vent-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.07;margin-top:10px}
+.vent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border)}
+.vc{background:#fff;padding:32px;transition:background .2s}
+.vc:hover{background:var(--cream)}
+.vc-ico{width:36px;height:36px;background:var(--faint);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;flex-shrink:0}
+.vc-title{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-.2px}
+.vc-desc{font-size:14px;color:var(--muted);line-height:1.7}
+.vc-desc strong{color:var(--ink);font-weight:600}
+.vc-metric{margin-top:16px;padding-top:14px;border-top:1px solid var(--faint)}
+.vc-metric-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-1px;line-height:1}
+.vc-metric-l{font-size:11px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+
+/* ── MERCADO ── */
+#mercado{background:var(--ink);padding:80px 0}
+.mercado-in{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.mercado-left .t-tag{color:rgba(255,255,255,.3)}
+.mercado-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.08;margin:12px 0 20px}
+.mercado-h em{color:rgba(255,255,255,.3);font-style:italic;font-weight:300;font-family:'DM Sans',sans-serif}
+.mercado-body{font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:28px}
+.mkt-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.1)}
+.mkt-st{padding:24px 20px 24px 0;border-right:1px solid rgba(255,255,255,.08)}
+.mkt-st:nth-child(even){border-right:none;padding-right:0;padding-left:20px}
+.mkt-st-n{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-1px;color:#fff;line-height:1;margin-bottom:6px}
+.mkt-st-l{font-size:13px;color:rgba(255,255,255,.4);line-height:1.5}
+.mercado-right .t-tag{color:rgba(255,255,255,.3);margin-bottom:20px;display:block}
+.medios-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.medio-chip{padding:9px 18px;border:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.2px;transition:border-color .2s,color .2s}
+.medio-chip:hover{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
+.mercado-prop{margin-top:32px;padding:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.mercado-prop p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7}
+.mercado-prop p strong{color:#fff;font-weight:600}
+
+/* ── TRACCIÓN ── */
+#traccion{background:#fff;padding:96px 0;border-top:1px solid var(--border)}
+.trac-in{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.trac-nums{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.trac-n{padding:20px 20px 20px 0;border-right:1px solid var(--border)}
+.trac-n:nth-child(even){border-right:none;padding-right:0;padding-left:20px}
+.trac-num{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-1.5px;color:var(--ink);line-height:1;margin-bottom:6px}
+.trac-lbl{font-size:13px;color:var(--muted);line-height:1.5}
+.roadmap{margin-top:36px}
+.roadmap-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.rm-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--faint);align-items:flex-start}
+.rm-item:last-child{border-bottom:none}
+.rm-badge{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;flex-shrink:0;min-width:56px;text-align:center;line-height:1.4}
+.rm-badge.done{background:var(--ink);color:#fff}
+.rm-badge.next{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.rm-text strong{font-size:14px;font-weight:700;color:var(--ink);display:block;margin-bottom:2px}
+.rm-text span{font-size:13px;color:var(--muted);line-height:1.5}
+.moat{margin-top:0;padding:24px;background:var(--cream);border:1px solid var(--border);border-top:none}
+.moat p{font-size:14px;color:var(--muted);line-height:1.7}
+.moat p strong{color:var(--ink);font-weight:600}
+
+/* ── DEMO CTA ── */
+#demo{background:var(--cream);padding:96px 0;border-top:1px solid var(--border)}
+.demo-sun{position:absolute;bottom:-10%;right:-5%;width:min(480px,60vw);height:min(480px,60vw);opacity:.04;pointer-events:none}
+.demo-wrap{position:relative;overflow:hidden}
+.demo-in{display:grid;grid-template-columns:1fr 460px;gap:80px;align-items:start}
+.demo-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:clamp(30px,4vw,50px);font-weight:800;letter-spacing:-1px;line-height:1.07;margin:10px 0 18px}
+.demo-body{font-size:17px;color:#555;line-height:1.75;font-weight:300;margin-bottom:28px}
+.demo-body strong{color:var(--ink);font-weight:600}
+.checks{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:#555}
+.chk-ico{width:20px;height:20px;flex-shrink:0;background:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.demo-contact{display:flex;flex-direction:column;gap:10px;padding:22px;background:#fff;border:1px solid var(--border)}
+.demo-contact-l{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.demo-contact a{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.demo-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+.demo-contact-sep{width:1px;background:var(--border);height:auto}
+.demo-card{background:#fff;border:1px solid var(--border);padding:36px}
+.demo-card-h{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.3px;margin-bottom:5px}
+.demo-card-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:52px 0 28px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:22px;gap:40px;flex-wrap:wrap}
+.foot-brand-desc{font-size:13px;color:rgba(255,255,255,.3);margin-top:10px;max-width:220px;line-height:1.6}
+.foot-logo-t{font-family:'Syne',ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.foot-logo-t span{color:rgba(255,255,255,.25);font-weight:400}
+.foot-links{display:flex;gap:56px;flex-wrap:wrap}
+.foot-col h4{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:14px}
+.foot-col a{display:block;font-size:14px;color:rgba(255,255,255,.4);margin-bottom:9px;transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.18);flex-wrap:wrap;gap:6px;align-items:center}
+.foot-bottom a{color:rgba(255,255,255,.3);transition:color .2s}
+.foot-bottom a:hover{color:rgba(255,255,255,.6)}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}
+.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}
+
+/* ── DIVIDER ── */
+hr.div{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-in,.sol-in,.demo-in,.mercado-in,.trac-in{grid-template-columns:1fr}
+  .hero-in,.demo-in{gap:48px}
+  .hero-sun{display:none}
+  .prod-grid,.vent-grid{grid-template-columns:1fr}
+  .vent-grid{border:none;gap:2px}
+  .vc{border:1px solid var(--border)}
+  .prod-hdr,.como-hdr{grid-template-columns:1fr;gap:16px}
+  .prod-hdr-sub{font-size:15px}
+  .steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex;flex-direction:column;justify-content:center}
+  .foot-links{flex-direction:column;gap:24px}
+  .mkt-stats{grid-template-columns:1fr 1fr}
+  .trac-in > div:last-child{border-top:1px solid var(--border);padding-top:36px}
+  .demo-card{margin-top:8px}
+}
+@media(max-width:680px){
+  .hero-proof{flex-direction:column;gap:0}
+  .hp-item{border-right:none;border-bottom:1px solid var(--border);padding:16px 0}
+  .hp-item:first-child{padding-top:0}
+  .hp-item:last-child{border-bottom:none;padding-left:0}
+  .hp-item:not(:first-child):not(:last-child){padding-left:0}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center}
+  .ff-row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:none;border-bottom:1px solid var(--border);padding:20px 0}
+  .step:last-child{border-bottom:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .st{padding:20px 16px 20px 0}
+  .st:nth-child(even){padding-right:0;padding-left:16px}
+  .trac-nums{grid-template-columns:1fr 1fr}
+  .prob-insight-in{flex-direction:column;gap:12px}
+  .mercado-in,.trac-in{gap:48px}
+  .mkt-stats{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 4vw}
+}
+@media(max-width:480px){
+  #hero{padding:calc(var(--nav-h) + 48px) 0 60px}
+  .hero-h1{font-size:38px;letter-spacing:-1.5px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#" class="logo" aria-label="Vynta AI inicio">
+      <svg class="logo-icon" width="22" height="22" viewBox="0 0 100 100" aria-hidden="true" id="logo-svg"></svg>
+      <span class="logo-t">Vynta<span>AI</span></span>
+    </a>
+    <div class="nav-links" role="navigation" aria-label="Menú principal">
+      <a href="#solucion">Solución</a>
+      <a href="#productos">Productos</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#mercado">Mercado</a>
+      <a href="#traccion">Tracción</a>
+    </div>
+    <a href="#demo" class="nav-cta">Agendá tu demo →</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menú móvil">
+  <a href="#solucion">Solución</a>
+  <a href="#productos">Productos</a>
+  <a href="#como">Cómo funciona</a>
+  <a href="#mercado">Mercado</a>
+  <a href="#traccion">Tracción</a>
+  <a href="#demo" class="m-cta">Agendá tu demo →</a>
+</div>
+
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <svg class="hero-sun" viewBox="0 0 500 500" aria-hidden="true" id="hero-svg"></svg>
+
+  <div class="hero-in">
+    <div class="reveal">
+      <span class="tag">Suite de IA para medios · B2B · Argentina &amp; LATAM</span>
+      <h1 class="hero-h1">Le damos a los medios su propia IA. En semanas, <em>no en años.</em></h1>
+      <p class="hero-sub"><strong>Vynta integra inteligencia artificial en tu portal de noticias</strong> — sin que necesités un equipo de tech. Briefings de audio personalizados para tus lectores y analytics editorial en tiempo real para tu equipo.</p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">Agendá una demo gratuita <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#productos" class="btn btn-outline">Ver el producto</a>
+      </div>
+      <div class="hero-proof">
+        <div class="hp-item">
+          <span class="hp-n">Semanas</span>
+          <span class="hp-l">de onboarding,<br>no meses</span>
+        </div>
+        <div class="hp-item">
+          <span class="hp-n">~5ms</span>
+          <span class="hp-l">respuesta del<br>briefing con caché</span>
+        </div>
+        <div class="hp-item">
+          <span class="hp-n">0</span>
+          <span class="hp-l">líneas de código<br>que escribe el medio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-form reveal d1" role="complementary" aria-label="Formulario de contacto">
+      <div class="hf-title">Escribinos ahora</div>
+      <div class="hf-sub">Contanos de tu medio y te respondemos en menos de 24hs hábiles.</div>
+      <form id="qForm" novalidate>
+        <div class="ff-row">
+          <div class="ff"><label for="q-nombre">Nombre</label><input id="q-nombre" type="text" name="nombre" placeholder="Tu nombre" required autocomplete="given-name"></div>
+          <div class="ff"><label for="q-medio">Medio</label><input id="q-medio" type="text" name="medio" placeholder="Nombre del medio" required></div>
+        </div>
+        <div class="ff"><label for="q-email">Email</label><input id="q-email" type="email" name="email" placeholder="correo@tumedio.com" required autocomplete="email"></div>
+        <div class="ff"><label for="q-mensaje">Mensaje (opcional)</label><textarea id="q-mensaje" name="mensaje" placeholder="¿Qué necesitás?"></textarea></div>
+        <button type="submit" class="form-btn">Solicitar demo →</button>
+        <p class="form-note">Sin spam. Respondemos en &lt;24hs hábiles.</p>
+      </form>
+      <div class="form-ok" id="qOk" role="status" aria-live="polite">
+        <svg class="form-ok-icon" viewBox="0 0 100 100" aria-hidden="true" id="ok-svg-q"></svg>
+        <h3>¡Recibimos tu consulta!</h3>
+        <p>Te contactamos en las próximas 24hs hábiles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PROBLEMA ─── -->
+<section id="problema" aria-label="El problema">
+  <div class="prob-in wrap">
+    <div class="prob-header reveal">
+      <span class="tag light">El contexto</span>
+      <h2 class="prob-h">Tu audiencia se está yendo.<br><em>Los datos no mienten.</em></h2>
+    </div>
+    <div class="stats">
+      <div class="st reveal">
+        <div class="st-n red">−32<sup style="font-size:.45em;font-weight:300;opacity:.4;vertical-align:super">pp</sup></div>
+        <div class="st-l">Caída del interés en noticias en 7 años. De 77% (2017) a 42% (2025) en Argentina.</div>
+        <div class="st-src">Reuters DNR 2024/2025 · UdeSA</div>
+      </div>
+      <div class="st reveal d1">
+        <div class="st-n">45%</div>
+        <div class="st-l">Evita activamente las noticias. Rechazo consciente por ansiedad, repetición e impotencia.</div>
+        <div class="st-src">Reuters DNR 2024 · Perfil</div>
+      </div>
+      <div class="st reveal d2">
+        <div class="st-n">30%</div>
+        <div class="st-l">Solo el 30% confía en lo que lee. Mínimo histórico absoluto de credibilidad.</div>
+        <div class="st-src">Reuters DNR 2024/2025</div>
+      </div>
+      <div class="st reveal d3">
+        <div class="st-n">+123%</div>
+        <div class="st-l">Crecimiento del podcast en 5 años. El audio ya es el formato ganador.</div>
+        <div class="st-src">OSA 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="prob-insight">
+    <div class="wrap prob-insight-in">
+      <p><strong>La atención no desaparece. Se redistribuye.</strong> 66% se informa con videos cortos. WhatsApp (51%) e Instagram (33%) superan a los medios tradicionales. Los medios tienen el contenido — les falta la tecnología para llegar a su audiencia.</p>
+      <span class="prob-insight-src">Reuters DNR 2024/25 · OSA · UdeSA · Perfil</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── SOLUCIÓN ─── -->
+<section id="solucion" aria-label="La solución">
+  <div class="wrap">
+    <div class="sol-in">
+      <div class="reveal">
+        <span class="tag">La solución</span>
+        <h2 class="sol-h">La IA de tu<br>medio. No la<br><em>nuestra.</em></h2>
+        <p class="sol-body">Vynta no es un portal que compite con vos. <strong>Es la infraestructura de IA que vos le entregás a tus lectores</strong>, con tu marca, con tu contenido.</p>
+        <p class="sol-body">En pocas semanas, tu medio tiene herramientas de IA propias funcionando — sin contratar ingenieros, sin desarrollar nada, sin infraestructura que mantener.</p>
+        <p class="sol-body" style="margin-top:8px"><em>El medio pone su marca. Vynta pone la inteligencia.</em></p>
+      </div>
+      <div class="sol-pillars reveal d1">
+        <div class="pil">
+          <div class="pil-n">01</div>
+          <div class="pil-txt"><strong>Zero desarrollo propio</strong><span>Tu equipo no escribe una línea de código. Vynta se integra al CMS del medio en semanas.</span></div>
+        </div>
+        <div class="pil">
+          <div class="pil-n">02</div>
+          <div class="pil-txt"><strong>Tu marca en el centro</strong><span>El lector ve el producto de tu medio, no de Vynta. Somos la infraestructura invisible.</span></div>
+        </div>
+        <div class="pil">
+          <div class="pil-n">03</div>
+          <div class="pil-txt"><strong>Datos que no tenías</strong><span>Sabés qué preguntan tus lectores, qué temas explotan y dónde falta cobertura — en tiempo real.</span></div>
+        </div>
+        <div class="pil">
+          <div class="pil-n">04</div>
+          <div class="pil-txt"><strong>Dos fuentes de ingresos</strong><span>Licencia SaaS mensual más revenue share en publicidad nativa dentro del briefing de audio.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+
+<!-- ─── COMPARATIVA ─── -->
+<section id="comparativa" aria-label="Comparativa Sin Vynta vs Con Vynta">
+  <div class="wrap">
+    <div class="comp-hdr reveal">
+      <span class="tag">Por qué Vynta</span>
+      <h2 class="comp-h">Lo que antes tardaba años.<br><em>Ahora, en semanas.</em></h2>
+      <p class="comp-sub">Un medio que integra Vynta tiene en semanas lo que de otro modo le llevaría 6 a 12 meses de desarrollo propio — si es que llega.</p>
+    </div>
+    <div class="comp-table-wrap reveal d1">
+      <table class="comp-table" role="table" aria-label="Comparación Sin Vynta vs Con Vynta">
+        <thead>
+          <tr>
+            <th scope="col">Capacidad</th>
+            <th scope="col">Sin Vynta</th>
+            <th scope="col">✦ Con Vynta AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Equipo de ML / IA propio</td>
+            <td><span class="comp-bad">Necesita contratar</span></td>
+            <td>✓ Zero desarrollo</td>
+          </tr>
+          <tr>
+            <td>Tiempo hasta producción</td>
+            <td><span class="comp-bad">6–12 meses</span></td>
+            <td>✓ Semanas</td>
+          </tr>
+          <tr>
+            <td>Briefing de audio personalizado</td>
+            <td>— No existe</td>
+            <td>✓ Nativo</td>
+          </tr>
+          <tr>
+            <td>Chat Q&amp;A sobre noticias propias</td>
+            <td>— No existe</td>
+            <td>✓ RAG en español</td>
+          </tr>
+          <tr>
+            <td>Analytics editorial en tiempo real</td>
+            <td>Métricas básicas</td>
+            <td>✓ Dashboard live</td>
+          </tr>
+          <tr>
+            <td>Audio generado por IA</td>
+            <td>— No existe</td>
+            <td>✓ TTS nativo</td>
+          </tr>
+          <tr>
+            <td>White-label para el medio</td>
+            <td>— No aplica</td>
+            <td>✓ Configuración por medio</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PRODUCTOS ─── -->
+<section id="productos" aria-label="Los productos">
+  <div class="wrap">
+    <div class="prod-hdr">
+      <div class="reveal">
+        <span class="tag">Los productos</span>
+        <h2 class="prod-hdr-h">Dos herramientas.<br><em>Una integración.</em></h2>
+      </div>
+      <p class="prod-hdr-sub reveal d1">Ambas se integran al sitio del medio en semanas. Sin que el medio escriba una línea de código. Sin infraestructura que mantener.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="pc reveal">
+        <div class="pc-lbl">01 — Para tus lectores</div>
+        <h3 class="pc-title">Briefwriter</h3>
+        <p class="pc-desc">Cada lector elige sus temas y recibe un <strong>resumen personalizado en texto + audio</strong> con las noticias del día de tu medio. Con tu marca. Con tu contenido editorial.</p>
+        <div class="pc-list">
+          <div class="pc-li"><div class="pc-dot"></div>Selección de temas — perfil guardado por lector</div>
+          <div class="pc-li"><div class="pc-dot"></div>Audio TTS con voz natural en español rioplatense</div>
+          <div class="pc-li"><div class="pc-dot"></div>Chat Q&amp;A con IA sobre las noticias del medio</div>
+          <div class="pc-li"><div class="pc-dot"></div>Cache inteligente: respuesta en ~5ms si ya fue generado</div>
+          <div class="pc-li"><div class="pc-dot"></div>Fuentes verificadas — no inventa, cita artículos reales</div>
+        </div>
+        <div class="pc-tags">
+          <span class="pc-tag">Claude API</span>
+          <span class="pc-tag">OpenAI TTS</span>
+          <span class="pc-tag">RAG español</span>
+          <span class="pc-tag">RSS 4AM</span>
+          <span class="pc-tag">SQLite cache</span>
+        </div>
+      </div>
+      <div class="pc reveal d1">
+        <div class="pc-lbl">02 — Para tu equipo editorial</div>
+        <h3 class="pc-title">Dashboard editorial</h3>
+        <p class="pc-desc">Tu equipo ve en tiempo real <strong>qué leen, qué preguntan y qué buscan tus lectores</strong>. Alertas automáticas de IA cuando un tema explota o falta cobertura.</p>
+        <div class="pc-list">
+          <div class="pc-li"><div class="pc-dot"></div>Sesiones activas en vivo — actualización cada 5 segundos</div>
+          <div class="pc-li"><div class="pc-dot"></div>Preguntas de lectores → oportunidades editoriales</div>
+          <div class="pc-li"><div class="pc-dot"></div>Alertas de IA: temas en pico, coberturas faltantes</div>
+          <div class="pc-li"><div class="pc-dot"></div>Métricas de audio: engagement, CPM, fill rate</div>
+          <div class="pc-li"><div class="pc-dot"></div>Exportable — integra con herramientas existentes</div>
+        </div>
+        <div class="pc-tags">
+          <span class="pc-tag">Next.js API</span>
+          <span class="pc-tag">SQLite WAL</span>
+          <span class="pc-tag">IA insights</span>
+          <span class="pc-tag">Polling 5s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── CÓMO FUNCIONA ─── -->
+<section id="como" aria-label="Cómo funciona">
+  <div class="wrap">
+    <div class="como-hdr">
+      <div class="reveal">
+        <span class="tag">Cómo funciona</span>
+        <h2 class="como-h">Del RSS al<br>oído del lector.</h2>
+      </div>
+      <p class="como-sub reveal d1">El pipeline completo corre automáticamente. Tu equipo no opera nada — Vynta lo hace solo, 24/7, sin intervención humana.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Ingesta automática</div>
+        <div class="step-desc">Cada madrugada (4AM) Vynta scrapea los RSS de tu medio. Nada que configurar, nada que operar.</div>
+        <span class="step-tag">RSS · 4AM</span>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">IA genera el brief</div>
+        <div class="step-desc">Claude sintetiza las noticias por perfil temático. Cache-first: ~5ms de respuesta si ya fue generado.</div>
+        <span class="step-tag">Claude API · SQLite</span>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">Audio y Q&amp;A</div>
+        <div class="step-desc">El lector escucha su resumen y pregunta. Vynta responde citando artículos reales del medio — no inventa.</div>
+        <span class="step-tag">OpenAI TTS · RAG</span>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">Tu equipo ve todo</div>
+        <div class="step-desc">El dashboard muestra en vivo qué pasa: temas, preguntas, coberturas faltantes. Actualización cada 5s.</div>
+        <span class="step-tag">Dashboard · 5s live</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── VENTAJAS ─── -->
+<section id="ventajas" aria-label="Por qué Vynta">
+  <div class="wrap">
+    <div class="vent-hdr reveal">
+      <span class="tag">Por qué Vynta</span>
+      <h2 class="vent-h">Construido para<br>medios argentinos.</h2>
+    </div>
+    <div class="vent-grid">
+      <div class="vc reveal">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6 12L14 4" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="vc-title">Onboarding en semanas</div>
+        <div class="vc-desc"><strong>No en meses.</strong> Vynta se integra al CMS existente sin alterar tu infraestructura. Sin contratar ingenieros.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">Semanas</div>
+          <span class="vc-metric-l">vs. 6–12 meses de desarrollo propio</span>
+        </div>
+      </div>
+      <div class="vc reveal d1">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#111" stroke-width="1.8"/><path d="M8 5v3l2 2" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="vc-title">Respuesta en ~5ms</div>
+        <div class="vc-desc">Arquitectura cache-first que <strong>pre-genera los briefings cada madrugada</strong>. El lector no espera.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">~5ms</div>
+          <span class="vc-metric-l">respuesta promedio con caché activo</span>
+        </div>
+      </div>
+      <div class="vc reveal d2">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L10 6H14L11 9L12 13L8 10.5L4 13L5 9L2 6H6L8 2Z" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="vc-title">Español nativo</div>
+        <div class="vc-desc">No es una herramienta global adaptada. <strong>Fue construido para el contexto argentino</strong> — el lenguaje, los medios, el lector local.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">100%</div>
+          <span class="vc-metric-l">diseñado para Argentina y LATAM</span>
+        </div>
+      </div>
+      <div class="vc reveal">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="3" height="6" rx="1" fill="#111"/><rect x="6.5" y="5" width="3" height="9" rx="1" fill="#111" opacity=".6"/><rect x="11" y="2" width="3" height="12" rx="1" fill="#111" opacity=".3"/></svg>
+        </div>
+        <div class="vc-title">Datos únicos sobre tu audiencia</div>
+        <div class="vc-desc">Sabés qué preguntan, qué temas explotan y <strong>qué cobertura falta</strong> — información que ningún medio tiene hoy.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">5s</div>
+          <span class="vc-metric-l">frecuencia de actualización del dashboard</span>
+        </div>
+      </div>
+      <div class="vc reveal d1">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="#111" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="#111" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="#111" stroke-width="1.5"/><path d="M11.5 9v5M9 11.5h5" stroke="#111" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="vc-title">White-label total</div>
+        <div class="vc-desc">El lector ve el producto de tu medio, no de Vynta. <strong>Tu marca es la protagonista</strong> en cada interacción.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">Tu marca</div>
+          <span class="vc-metric-l">Vynta opera siempre en el fondo</span>
+        </div>
+      </div>
+      <div class="vc reveal d2">
+        <div class="vc-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14c0-3 2-5 6-5s6 2 6 5" stroke="#111" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5" r="3" stroke="#111" stroke-width="1.5"/></svg>
+        </div>
+        <div class="vc-title">Ingresos desde el día uno</div>
+        <div class="vc-desc">Licencia SaaS mensual más revenue share en audio. <strong>El 62% de los oyentes actúa ante un anuncio</strong> en podcast.</div>
+        <div class="vc-metric">
+          <div class="vc-metric-n">62%</div>
+          <span class="vc-metric-l">de oyentes actúa ante anuncios (OSA 2024)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── MERCADO ─── -->
+<section id="mercado" aria-label="Mercado objetivo">
+  <div class="wrap">
+    <div class="mercado-in">
+      <div class="mercado-left reveal">
+        <span class="t-tag">Mercado objetivo</span>
+        <h2 class="mercado-h">Argentina: 800+ medios digitales.<br><em>Ninguno tiene esto hoy.</em></h2>
+        <p class="mercado-body">Modelo B2B SaaS con licencia a medios. El mismo problema existe en México, Colombia y Chile — expansión natural a LATAM.</p>
+        <div class="mkt-stats">
+          <div class="mkt-st">
+            <div class="mkt-st-n">41M</div>
+            <div class="mkt-st-l">usuarios de internet en Argentina. 75% consume noticias online.</div>
+          </div>
+          <div class="mkt-st">
+            <div class="mkt-st-n">4,2M</div>
+            <div class="mkt-st-l">oyentes de podcasts activos. +123% en 5 años.</div>
+          </div>
+          <div class="mkt-st">
+            <div class="mkt-st-n">413M</div>
+            <div class="mkt-st-l">usuarios móviles en LATAM. Expansión natural del producto.</div>
+          </div>
+          <div class="mkt-st">
+            <div class="mkt-st-n">USD 2B+</div>
+            <div class="mkt-st-l">mercado adtech/martech para medios en LATAM.</div>
+          </div>
+        </div>
+      </div>
+      <div class="mercado-right reveal d1">
+        <span class="t-tag" style="color:rgba(255,255,255,.3);display:block;margin-bottom:20px">Medios target — clientes directos</span>
+        <div class="medios-grid" role="list" aria-label="Medios de comunicación target">
+          <div class="medio-chip" role="listitem">infobae</div>
+          <div class="medio-chip" role="listitem">Clarín</div>
+          <div class="medio-chip" role="listitem">LA NACIÓN</div>
+          <div class="medio-chip" role="listitem">TN</div>
+          <div class="medio-chip" role="listitem">PERFIL</div>
+          <div class="medio-chip" role="listitem">La Voz del Interior</div>
+          <div class="medio-chip" role="listitem">Ámbito</div>
+          <div class="medio-chip" role="listitem">El Cronista</div>
+          <div class="medio-chip" role="listitem">Medios regionales</div>
+        </div>
+        <div class="mercado-prop">
+          <p><strong>"En 3 semanas tu medio tiene un Briefwriter con tu marca y un dashboard en tiempo real — sin contratar un ingeniero."</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── TRACCIÓN ─── -->
+<section id="traccion" aria-label="Tracción e hitos">
+  <div class="wrap">
+    <div class="trac-in">
+      <div class="reveal">
+        <span class="tag">Tracción &amp; hitos</span>
+        <h2 class="vent-h" style="font-size:clamp(28px,4vw,44px);margin:10px 0 28px">Ya en producción.<br><em>Funcionando hoy.</em></h2>
+        <div class="trac-nums">
+          <div class="trac-n">
+            <div class="trac-num">2</div>
+            <div class="trac-lbl">apps deployadas en producción en Vercel</div>
+          </div>
+          <div class="trac-n">
+            <div class="trac-num">~5ms</div>
+            <div class="trac-lbl">respuesta cache-first. Escala a miles de medios</div>
+          </div>
+          <div class="trac-n">
+            <div class="trac-num">7+</div>
+            <div class="trac-lbl">briefings pre-generados automáticamente cada madrugada</div>
+          </div>
+          <div class="trac-n">
+            <div class="trac-num">24/7</div>
+            <div class="trac-lbl">pipeline automático sin intervención humana</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:20px;background:var(--cream);border:1px solid var(--border)">
+          <p style="font-size:14px;color:var(--muted);line-height:1.7">Demo en vivo disponible: <a href="https://vynta-noticias.vercel.app" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px">vynta-noticias.vercel.app ↗</a></p>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="roadmap">
+          <div class="roadmap-title">Roadmap — 18 meses</div>
+          <div class="rm-item">
+            <div class="rm-badge done">✓ Listo</div>
+            <div class="rm-text">
+              <strong>MVP en producción</strong>
+              <span>Briefwriter + Dashboard + APIs en Vercel. Demo funcional lista.</span>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-badge done">✓ Listo</div>
+            <div class="rm-text">
+              <strong>Arquitectura B2B modular</strong>
+              <span>White-label configurable por medio. Listo para escalar.</span>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-badge done">✓ Listo</div>
+            <div class="rm-text">
+              <strong>Demo funcional</strong>
+              <span>"Vynta Noticias" — listo para mostrar a medios potenciales.</span>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-badge next">M1–3</div>
+            <div class="rm-text">
+              <strong>Primer medio partner</strong>
+              <span>Integración live con un Tier-1 argentino (Perfil, La Voz u otro).</span>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-badge next">M3–6</div>
+            <div class="rm-text">
+              <strong>10K usuarios activos</strong>
+              <span>Freemium + primeros ingresos publicitarios.</span>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-badge next">M12</div>
+            <div class="rm-text">
+              <strong>3 medios · MRR USD 15K</strong>
+              <span>Primer cliente LATAM fuera de Argentina.</span>
+            </div>
+          </div>
+        </div>
+        <div class="moat">
+          <p><strong>El moat de Vynta:</strong> A medida que el medio usa el sistema, Vynta aprende los patrones editoriales, temas de mayor demanda y comportamiento de lectores. Datos únicos que no existen en ningún otro lado. Cada mes es más difícil cambiar de plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── DEMO CTA ─── -->
+<section id="demo" aria-label="Agendá tu demo">
+  <div class="demo-wrap">
+    <div class="wrap">
+      <div class="demo-in">
+        <div class="reveal">
+          <span class="tag">Agendá tu demo</span>
+          <h2 class="demo-h">Agendá una<br>demo en<br>30 minutos.</h2>
+          <p class="demo-body">Te mostramos el producto funcionando con <strong>el contenido de tu medio</strong>, y te explicamos cómo sería la integración — sin compromisos.</p>
+          <div class="checks">
+            <div class="chk">
+              <div class="chk-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              Demo personalizada con el contenido de tu medio
+            </div>
+            <div class="chk">
+              <div class="chk-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              Propuesta de integración sin compromisos
+            </div>
+            <div class="chk">
+              <div class="chk-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              Respuesta en menos de 24 horas hábiles
+            </div>
+            <div class="chk">
+              <div class="chk-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5L4 7L8 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              Sin costo de evaluación
+            </div>
+          </div>
+          <div class="demo-contact">
+            <div>
+              <div class="demo-contact-l">Email</div>
+              <a href="mailto:contacto@vynta.ai">contacto@vynta.ai</a>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:10px">
+              <div class="demo-contact-l">WhatsApp</div>
+              <a href="https://wa.me/5491100000000?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20Vynta%20AI" target="_blank" rel="noopener">Escribinos por WhatsApp ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card reveal d1">
+          <div class="demo-card-h">Solicitar demo gratuita</div>
+          <div class="demo-card-sub">Completá el formulario y te contactamos en menos de 24hs hábiles.</div>
+          <form id="dForm" novalidate>
+            <div class="ff-row">
+              <div class="ff"><label for="d-nombre">Nombre</label><input id="d-nombre" type="text" name="nombre" placeholder="Tu nombre" required autocomplete="given-name"></div>
+              <div class="ff"><label for="d-apellido">Apellido</label><input id="d-apellido" type="text" name="apellido" placeholder="Tu apellido" required autocomplete="family-name"></div>
+            </div>
+            <div class="ff"><label for="d-medio">Medio o empresa</label><input id="d-medio" type="text" name="medio" placeholder="Nombre del medio" required></div>
+            <div class="ff"><label for="d-email">Email corporativo</label><input id="d-email" type="email" name="email" placeholder="correo@tumedio.com" required autocomplete="email"></div>
+            <div class="ff"><label for="d-tel">Teléfono / WhatsApp</label><input id="d-tel" type="tel" name="telefono" placeholder="+54 11 xxxx-xxxx" autocomplete="tel"></div>
+            <div class="ff">
+              <label for="d-tipo">Tipo de medio</label>
+              <div class="ff-select-wrap">
+                <select id="d-tipo" name="tipo" required>
+                  <option value="" disabled selected>Seleccioná…</option>
+                  <option>Portal de noticias digital</option>
+                  <option>Diario con presencia digital</option>
+                  <option>Radio con presencia digital</option>
+                  <option>Televisión con presencia digital</option>
+                  <option>Medio regional</option>
+                  <option>Agencia de noticias</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+            <div class="ff"><label for="d-msg">¿Qué querés resolver?</label><textarea id="d-msg" name="mensaje" placeholder="Contanos brevemente qué necesita tu medio…"></textarea></div>
+            <button type="submit" class="form-btn">Agendar demo gratuita →</button>
+            <p class="form-note">Sin spam. Sin compromisos. Respondemos en &lt;24hs hábiles.</p>
+          </form>
+          <div class="form-ok" id="dOk" role="status" aria-live="polite">
+            <svg class="form-ok-icon" viewBox="0 0 100 100" aria-hidden="true" id="ok-svg-d"></svg>
+            <h3>¡Recibimos tu solicitud!</h3>
+            <p>Te contactamos en las próximas 24hs hábiles para coordinar la demo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo">
+          <svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true" id="footer-svg"></svg>
+          <span class="foot-logo-t">Vynta<span>AI</span></span>
+        </div>
+        <p class="foot-brand-desc">Suite de inteligencia artificial para medios de comunicación argentinos y latinoamericanos.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Producto</h4>
+          <a href="#solucion">La solución</a>
+          <a href="#comparativa">Por qué Vynta</a>
+          <a href="#productos">Briefwriter</a>
+          <a href="#productos">Dashboard editorial</a>
+          <a href="#como">Cómo funciona</a>
+        </div>
+        <div class="foot-col">
+          <h4>Empresa</h4>
+          <a href="#mercado">Mercado</a>
+          <a href="#traccion">Tracción</a>
+          <a href="https://vynta-noticias.vercel.app" target="_blank" rel="noopener">Demo en vivo ↗</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contacto</h4>
+          <a href="#demo">Agendá una demo</a>
+          <a href="mailto:contacto@vynta.ai">contacto@vynta.ai</a>
+          <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Vynta AI · Buenos Aires, Argentina · Seed Round</span>
+      <span>Stack: Next.js · Claude API · OpenAI TTS · Vercel</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── SVG SUN GENERATOR ── */
+  function makeSun(el, cx, cy, r1, r2, n, stroke, sw, fill) {
+    if (!el) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('transform', `translate(${cx},${cy})`);
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', '0'); c.setAttribute('cy', '0');
+    c.setAttribute('r', String(r1 * 0.45));
+    c.setAttribute('fill', fill);
+    g.appendChild(c);
+    const step = 360 / n;
+    for (let i = 0; i < n; i++) {
+      const l = document.createElementNS(ns, 'line');
+      l.setAttribute('x1', '0'); l.setAttribute('y1', String(-r1));
+      l.setAttribute('x2', '0'); l.setAttribute('y2', String(-r2));
+      l.setAttribute('stroke', stroke);
+      l.setAttribute('stroke-width', String(sw));
+      l.setAttribute('transform', `rotate(${i * step})`);
+      g.appendChild(l);
+    }
+    el.appendChild(g);
+  }
+
+  // Hero sun (large, rotating)
+  const heroSvg = document.getElementById('hero-svg');
+  if (heroSvg) {
+    heroSvg.setAttribute('viewBox', '0 0 500 500');
+    heroSvg.style.cssText = 'animation:spin 100s linear infinite';
+    makeSun(heroSvg, 250, 250, 240, 22, 60, '#111', 4, '#111');
+  }
+
+  // Logo SVG
+  makeSun(document.getElementById('logo-svg'), 50, 50, 43, 10, 30, '#111', 3.2, '#111');
+
+  // Footer SVG
+  makeSun(document.getElementById('footer-svg'), 50, 50, 43, 10, 24, '#fff', 3.2, '#fff');
+
+  // Form ok SVGs
+  makeSun(document.getElementById('ok-svg-q'), 50, 50, 43, 10, 18, '#111', 3.2, '#111');
+  makeSun(document.getElementById('ok-svg-d'), 50, 50, 43, 10, 18, '#111', 3.2, '#111');
+
+  // Spin keyframe
+  const style = document.createElement('style');
+  style.textContent = '@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}';
+  document.head.appendChild(style);
+
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  /* ── MOBILE MENU ── */
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menú');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── SMOOTH SCROLL ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 60;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── INTERSECTION REVEAL ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* ── FORM SUBMIT ── */
+  async function handleForm(form, successId) {
+    const fd = new FormData(form);
+    const data = {};
+    fd.forEach((v, k) => { if (String(v).trim()) data[k] = String(v).trim(); });
+
+    if (!data.email || !data.nombre) return;
+
+    const btn = form.querySelector('.form-btn');
+    const original = btn.textContent;
+    btn.textContent = 'Enviando…';
+    btn.disabled = true;
+
+    const subject = 'Demo Vynta AI — ' + (data.medio || data.nombre || '');
+    const body = 'SOLICITUD DE DEMO — VYNTA AI\n\n' +
+      Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n') +
+      '\n\n---\nEnviado desde vynta.ai';
+
+    let sent = false;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/contacto@vynta.ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: subject, _captcha: 'false', _template: 'table', ...data })
+      });
+      if (res.ok) sent = true;
+    } catch (_) {}
+
+    if (sent) {
+      showOk(form, successId);
+    } else {
+      window.location.href = `mailto:contacto@vynta.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setTimeout(() => showOk(form, successId), 800);
+    }
+  }
+
+  function showOk(form, id) {
+    form.style.display = 'none';
+    const ok = document.getElementById(id);
+    if (ok) ok.classList.add('on');
+  }
+
+  function bindForm(id, okId) {
+    const f = document.getElementById(id);
+    if (f) f.addEventListener('submit', e => { e.preventDefault(); handleForm(f, okId); });
+  }
+
+  bindForm('qForm', 'qOk');
+  bindForm('dForm', 'dOk');
+
+})();
+</script>
+</body>
+</html>
